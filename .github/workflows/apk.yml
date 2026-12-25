@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o pushlock.zip
+      - run: sed -i 's/fun get(vararg ids: Int) =/fun get(vararg ids: Int)\x3a List<PoseLandmark>? =/' app/src/main/java/com/jack/pushlock/Gate.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
